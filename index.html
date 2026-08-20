@@ -5,9 +5,81 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f1ea">
 <meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Once Again</title>
 <meta name="description" content="Once Again — the foundational choice, the evidential corridor, and the record that followed.">
 <link rel="stylesheet" href="assets/site.css">
+<style>
+/* Mobile-first reading refinements layered over the shared reader design. */
+html,body{max-width:100%;overflow-x:hidden}
+button,.doc-select,.map-row,.related-grid a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:760px){
+  body{font-size:17px;line-height:1.76;-webkit-text-size-adjust:100%}
+  .topbar{padding-top:env(safe-area-inset-top)}
+  .topbar-inner{grid-template-columns:auto minmax(0,1fr);gap:.55rem;padding:.55rem max(.72rem,env(safe-area-inset-right)) .55rem max(.72rem,env(safe-area-inset-left))}
+  .brand{font-size:.72rem;letter-spacing:.085em}
+  .doc-select{min-height:44px;font-size:16px;line-height:1.2;padding:.62rem 2rem .62rem .78rem}
+  .masthead{margin:1.65rem auto 1.25rem;padding:0 max(1rem,env(safe-area-inset-left))}
+  .kicker{font-size:.66rem;line-height:1.45;letter-spacing:.11em}
+  .masthead h1{font-size:clamp(2.45rem,15vw,3.7rem);line-height:.98;margin:.16rem 0 .72rem}
+  .dek{font-size:1.02rem;line-height:1.58}
+  .sequence{margin:0 .72rem 1.3rem;padding:0;width:auto;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:13px}
+  .sequence>div{min-width:0;padding:.78rem .5rem;text-align:center}
+  .sequence span{font-size:.62rem;letter-spacing:.08em}
+  .sequence strong{font-size:.79rem;line-height:1.25;overflow-wrap:anywhere}
+  .backstops{grid-column:1/-1!important;padding:.76rem .55rem!important;font-size:.75rem!important;line-height:1.45!important;letter-spacing:.015em!important}
+  .reading-map{margin:0 auto 1.25rem;padding:0 .9rem}
+  .reading-map summary{min-height:48px;padding:1rem 2rem 1rem 0;font-size:.84rem}
+  .map-grid{padding:.15rem 0 .9rem}
+  .map-section{grid-template-columns:1fr;gap:.22rem;padding:.8rem 0}
+  .map-section-title{margin:0 0 .15rem;font-size:.63rem}
+  .map-row{grid-template-columns:1.6rem minmax(0,1fr) 1.1rem;gap:.45rem;min-height:52px;padding:.72rem .12rem;align-items:center}
+  .map-row-featured{padding:.78rem .55rem}
+  .map-copy strong{font-size:.9rem}
+  .map-copy>span{font-size:.73rem;line-height:1.42}
+  .reader-shell{padding:0}
+  .reader{border-left:0;border-right:0;border-radius:0;box-shadow:none;padding:1.35rem max(1rem,env(safe-area-inset-left));min-height:52vh;overflow-wrap:anywhere}
+  .doc-label{font-size:.66rem;margin-bottom:1rem;padding-bottom:.65rem}
+  .reader h1{font-size:clamp(2rem,10.5vw,2.8rem);line-height:1.03;margin-bottom:1.05rem}
+  .reader h2{font-size:clamp(1.52rem,7.2vw,1.9rem);line-height:1.12;margin:2.8rem 0 .8rem;scroll-margin-top:5.7rem}
+  .reader h3{font-size:clamp(1.2rem,5.5vw,1.42rem);line-height:1.18;margin:2rem 0 .55rem;scroll-margin-top:5.7rem}
+  .reader p{margin-bottom:1.18rem}
+  .reader ul,.reader ol{padding-left:1.22rem;margin-bottom:1.3rem}
+  .reader li{margin:.42rem 0}
+  .reader blockquote{margin:1.45rem -.05rem;padding:.9rem .9rem .9rem 1rem;border-radius:0 9px 9px 0}
+  .reader pre{max-width:100%;font-size:.78rem;-webkit-overflow-scrolling:touch}
+  .reader table{font-size:.78rem;-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain}
+  .reader th,.reader td{min-width:7.5rem;padding:.54rem .58rem}
+  .related-panel{margin:0 0 1.55rem;padding:.75rem;border-radius:10px}
+  .related-grid{grid-template-columns:1fr;gap:.35rem}
+  .related-grid a{min-height:48px;padding:.68rem .65rem}
+  .clin-ref{white-space:normal;overflow-wrap:anywhere}
+  .pager{position:sticky;bottom:0;z-index:20;margin:0;padding:.62rem max(.72rem,env(safe-area-inset-right)) calc(.62rem + env(safe-area-inset-bottom)) max(.72rem,env(safe-area-inset-left));background:color-mix(in srgb,var(--canvas) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);gap:.5rem}
+  .pager button{min-height:48px;padding:.65rem .72rem;font-size:.78rem;background:var(--paper)}
+  .swipe-hint{margin:.65rem auto;padding:0 1rem;font-size:.68rem}
+  .site-footer{padding:1.2rem 1rem calc(5.25rem + env(safe-area-inset-bottom));font-size:.68rem}
+}
+@media(max-width:390px){
+  .topbar-inner{grid-template-columns:1fr}
+  .brand{display:none}
+  .doc-select{width:100%}
+  .masthead{margin-top:1.25rem}
+  .masthead h1{font-size:2.7rem}
+  .sequence{margin-left:.55rem;margin-right:.55rem}
+  .sequence>div{padding:.7rem .32rem}
+  .sequence strong{font-size:.73rem}
+  .backstops{font-size:.7rem!important}
+  .reader{padding-left:.92rem;padding-right:.92rem}
+  .pager{padding-left:.55rem;padding-right:.55rem}
+  .pager button{font-size:.73rem}
+}
+@media(hover:none) and (pointer:coarse){
+  a,button,summary,select{cursor:default}
+  .map-row:hover{padding-left:.15rem;color:var(--ink)}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#reader">Skip to document</a>
