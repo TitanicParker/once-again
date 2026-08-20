@@ -1,79 +1,56 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Once Again — the foundational choice, the corridor, and the record that followed.">
-  <title>Once Again</title>
-  <style>
-    :root { color-scheme: light; --ink:#17202a; --muted:#667085; --line:#e5e7eb; --paper:#fff; --wash:#f7f7f5; --accent:#27364a; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--wash); color:var(--ink); font:17px/1.68 Georgia, 'Times New Roman', serif; }
-    header { border-bottom:1px solid var(--line); background:rgba(255,255,255,.96); position:sticky; top:0; z-index:10; }
-    .bar { max-width:980px; margin:auto; padding:13px 24px; display:flex; align-items:center; justify-content:space-between; gap:18px; }
-    .brand { font:700 15px/1.2 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); text-decoration:none; }
-    nav { display:flex; gap:16px; flex-wrap:wrap; }
-    nav a { font:600 13px/1.2 system-ui,sans-serif; color:#475467; text-decoration:none; }
-    nav a:hover { text-decoration:underline; }
-    main { max-width:880px; margin:40px auto 80px; padding:0 24px; }
-    article { background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:clamp(26px,5vw,62px); box-shadow:0 10px 35px rgba(16,24,40,.04); }
-    h1,h2,h3 { color:#162233; line-height:1.18; }
-    h1 { font-size:clamp(2.2rem,6vw,4.2rem); margin:.1em 0 .5em; letter-spacing:-.025em; }
-    h2 { font-size:1.75rem; margin-top:2.2em; padding-top:.25em; border-top:1px solid var(--line); }
-    h3 { font-size:1.3rem; margin-top:1.8em; }
-    p { margin:1em 0; }
-    blockquote { margin:1.5em 0; padding:.2em 0 .2em 1.3em; border-left:4px solid #98a2b3; color:#344054; }
-    blockquote p { margin:.65em 0; }
-    ul,ol { padding-left:1.4em; }
-    li { margin:.3em 0; }
-    hr { border:0; border-top:1px solid var(--line); margin:3em 0; }
-    code { background:#f2f4f7; padding:.12em .32em; border-radius:4px; font: .9em ui-monospace,SFMono-Regular,Menlo,monospace; }
-    a { color:#205493; }
-    .loading,.error { font-family:system-ui,sans-serif; color:var(--muted); }
-    footer { max-width:880px; margin:24px auto; padding:0 24px; color:var(--muted); font:13px/1.5 system-ui,sans-serif; text-align:center; }
-    @media (max-width:640px) { .bar { align-items:flex-start; flex-direction:column; } article { padding:24px 20px; } main { margin-top:20px; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="color-scheme" content="light">
+<title>Once Again</title>
+<meta name="description" content="Once Again — the foundational choice, the evidential corridor, and the record that followed.">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-  <header>
-    <div class="bar">
-      <a class="brand" href="./">Once Again</a>
-      <nav aria-label="Repository documents">
-        <a href="README.md">Source essay</a>
-        <a href="Foundational_Discharge_Letter_Complete_Sentence_by_Sentence_Impeachment.md">Sentence audit</a>
-        <a href="RECORD-FINDINGS-REGISTER.md">Findings register</a>
-        <a href="complete-record-updated-2023-referral.md">Complete record</a>
-        <a href="https://github.com/TitanicParker/once-again">GitHub</a>
-      </nav>
-    </div>
+<a class="skip-link" href="#reader">Skip to document</a>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/argument" aria-label="Once Again home">Once Again</a>
+    <select id="docSelect" class="doc-select" aria-label="Choose a document"></select>
+    <a class="contents-link" href="#contents">Contents</a>
+  </div>
+</header>
+<main>
+  <header class="masthead">
+    <p class="kicker">Foundational choice · evidential corridor · retrospective backstop</p>
+    <h1>Once Again</h1>
+    <p class="dek">A documentary inquiry into what happened when unresolved clinical uncertainty became a durable management pathway — and whether the later record independently validated that foundation or merely preserved it.</p>
   </header>
 
-  <main>
-    <article id="content" aria-live="polite">
-      <p class="loading">Loading Once Again…</p>
-    </article>
-  </main>
-  <footer>Documentary case-study repository. The repository source files remain controlling.</footer>
+  <section class="sequence" aria-label="Foundational sequence and longitudinal architecture">
+    <div><span>Day 2</span><strong>Treatment policy</strong></div>
+    <div><span>Day 4</span><strong>Foot partition</strong></div>
+    <div><span>Day 8</span><strong>Challenge to closure</strong></div>
+    <div class="backstops">Backstop 1 &nbsp;→&nbsp; evidential corridor &nbsp;→&nbsp; Backstop 2</div>
+  </section>
 
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script>
-    (async () => {
-      const target = document.getElementById('content');
-      try {
-        const response = await fetch('./README.md', { cache: 'no-store' });
-        if (!response.ok) throw new Error('README.md could not be loaded');
-        const markdown = await response.text();
-        marked.setOptions({ gfm: true, breaks: false });
-        target.innerHTML = marked.parse(markdown);
-        target.querySelectorAll('a[href]').forEach(a => {
-          const href = a.getAttribute('href');
-          if (href && href.endsWith('.md') && !href.startsWith('http')) a.setAttribute('href', href);
-        });
-      } catch (err) {
-        target.innerHTML = '<h1>Once Again</h1><p class="error">The homepage source could not be loaded. Open <a href="README.md">README.md</a> directly.</p>';
-      }
-    })();
-  </script>
+  <section id="contents" class="reading-map" aria-label="Contents">
+    <details>
+      <summary>Contents &amp; source record</summary>
+      <div id="mapGrid" class="map-grid"></div>
+    </details>
+  </section>
+
+  <div class="reader-shell">
+    <article id="reader" class="reader" aria-live="polite" aria-busy="true"></article>
+  </div>
+  <p id="swipeHint" class="swipe-hint">Swipe left or right between main documents, or use the buttons below.</p>
+  <nav id="pager" class="pager" aria-label="Previous and next document">
+    <button id="prevBtn" type="button">← Previous</button>
+    <button id="nextBtn" type="button">Next →</button>
+  </nav>
+</main>
+<footer class="site-footer">Documentary case-study material. Clinical standards, causation and negligence require independent expert adjudication.</footer>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
